@@ -112,6 +112,7 @@ public:
             RH_ScopedInstall(Destructor, 0x661F30);
 
             RH_ScopedInstall(CreateSubTask, 0x496DC0);
+            RH_ScopedInstall(SetMaxEntityDist2D, 0x6955D0);
 
             RH_ScopedVMTInstall(Clone, 0x664AF0);
             RH_ScopedVMTInstall(GetTaskType, 0x661EA0);
@@ -257,7 +258,7 @@ public:
 
     CTask* CreateFirstSubTask(CPed* ped) override {
         m_scanTimer.Start(m_scanInterval);
-        m_seekTimer.Start(m_seekInterval);
+        m_seekTimer.StartIfInterval(m_seekInterval);
 
         if (!m_entityToSeek) {
             return CreateSubTask(TASK_SIMPLE_TIRED, ped);
